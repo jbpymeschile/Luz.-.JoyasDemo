@@ -232,7 +232,7 @@
       letter-spacing: 0.02em;
     }
     .badge-tag.alt { background: var(--turquesa); }
-    .badge-tag.oferta { background: var(--fucsia); }
+    .badge-tag.oferta { background: var(--turquesa); } /* Mismo turquesa del botón de WhatsApp */
     .badge-estado {
       position: absolute;
       top: 8px;
@@ -249,7 +249,7 @@
     .card-meta { font-size: 0.72rem; color: var(--gris); }
     .precio-wrap { margin-top: auto; padding-top: 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .precio { font-size: 0.98rem; font-weight: 700; color: var(--texto); }
-    .precio.en-oferta { color: var(--fucsia); }
+    .precio.en-oferta { color: #0E7A67; }
     .precio-antes { font-size: 0.76rem; color: var(--gris); text-decoration: line-through; }
 
     .vacio { text-align: center; padding: 40px 16px; color: var(--texto); font-size: 0.92rem; line-height: 1.5; }
@@ -353,7 +353,7 @@
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 2px; }
     .chip { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: var(--fondo); border: 1px solid var(--borde); color: var(--texto); }
     .chip.alerta { background: #FEF3C7; border-color: #FDE68A; color: var(--naranja); }
-    .chip.oferta { background: #FCE7F3; border-color: #FBCFE8; color: var(--fucsia); }
+    .chip.oferta { background: #EFFBF9; border-color: var(--turquesa); color: #0E7A67; } /* En turquesa */
     .det-linea { font-size: 0.84rem; color: var(--gris); line-height: 1.45; margin-top: 4px; }
     .det-link { background: none; border: none; color: var(--fucsia); font-size: 0.78rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 6px 0 0; }
     .tallas-wrap { margin: 12px 0; }
@@ -390,7 +390,7 @@
   <header>
     <div class="header-inner">
       <div class="marca-wrap">
-        <img src="img/logo-perfil.png" alt="Luz .y. Joyas" class="marca-diamante" onerror="this.style.display='none'">
+        <img src="img/logo-perfil.jpg" alt="Luz .y. Joyas" class="marca-diamante" onerror="this.style.display='none'">
         <div class="marca-titulo" id="marca-titulo">Luz .y. Joyas</div>
         <div class="marca-sub" id="marca-sub">Jewelry</div>
       </div>
@@ -406,7 +406,7 @@
         <button type="button" class="cat-btn" id="btn-categorias" aria-expanded="false" aria-haspopup="true">Categorías ▾</button>
         <div class="dropdown-menu" id="dropdown-menu" hidden>
           <div class="drop-titulo">Por material</div>
-          <button type="button" class="drop-item" data-cat="Acero quirúrgico con baño de oro PVD">1. Acero quirúrgico con baño de oro tecnología PVD</button>
+          <button type="button" class="drop-item" data-cat="Acero quirúrgico con baño de oro PVD">1. Acero quirúrgico con baño de oro tecnológico PVD</button>
           <button type="button" class="drop-item" data-cat="Laminado oro">2. Laminado oro</button>
           <button type="button" class="drop-item" data-cat="Acero inoxidable">3. Acero inoxidable normal</button>
           <div class="drop-sep"></div>
@@ -415,6 +415,7 @@
           <button type="button" class="drop-item" data-cat="Pulseras">Pulseras</button>
           <button type="button" class="drop-item" data-cat="Anillos">Anillos</button>
           <button type="button" class="drop-item" data-cat="Aros">Aros</button>
+          <button type="button" class="drop-item" data-cat="Tobilleras">Tobilleras</button>
           <button type="button" class="drop-item" data-cat="Choker">Choker</button>
           <button type="button" class="drop-item" data-cat="Esclavas">Esclavas</button>
           <button type="button" class="drop-item" data-cat="Brazaletes">Brazaletes</button>
@@ -534,7 +535,7 @@
       logo: "",
       wsp: "56997769119",
       wspConsulta: "¡Hola! Quiero hacer una consulta sobre las joyas de Luz .y. Joyas 😊",
-      instagram: "https://www.instagram.com/luz.y.joyas?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==", // <-- Cambia por su usuario real
+      instagram: "https://www.instagram.com/luz.y.joyas?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==", // <-- Cambia por su usuario real
       urlProductos: "",
       urlAviso: "",
       prefijoTicket: "LJ",
@@ -873,7 +874,7 @@
     function actualizarDetalle() {
       const g = grupoAbierto, v = varSel || g.variantes[0];
       if (v.oferta && v.precioAntes) {
-        $("det-precio").innerHTML = `<span style="color:var(--fucsia)">${peso(v.precio)}</span> <span class="precio-antes">${peso(v.precioAntes)}</span>`;
+        $("det-precio").innerHTML = `<span style="color:#0E7A67">${peso(v.precio)}</span> <span class="precio-antes">${peso(v.precioAntes)}</span>`;
       } else {
         $("det-precio").textContent = peso(v.precio);
       }
