@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Luz .y. Joyas · Catálogo</title>
   <!-- DEMO: quitar la línea siguiente cuando la tienda sea la definitiva -->
   <meta name="robots" content="noindex, nofollow">
@@ -27,6 +27,10 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-cuerpo); }
     [hidden] { display: none !important; }
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
     body { background: var(--fondo); color: var(--texto); width: 100%; padding-bottom: 28px; }
     body.con-carrito { padding-bottom: 96px; }
     button { font-family: inherit; }
@@ -35,7 +39,7 @@
     .cinta-demo { background: #FFF8E7; color: #7C5A24; font-size: 0.72rem; font-weight: 600; text-align: center; padding: 5px 12px; }
     .banner-aviso {
       background: var(--beige);
-      color: #FFFFFF; /* Blanco igual a la referencia */
+      color: #FFFFFF;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.01em;
@@ -43,7 +47,7 @@
       padding: 8px 16px;
     }
 
-    /* ENCABEZADO DIAGONAL ENCUADRADO IGUAL A LA REFERENCIA */
+    /* ENCABEZADO DIAGONAL */
     header {
       background: linear-gradient(122deg, #C9B197 0%, #C9B197 34%, var(--fucsia) 34.2%, var(--fucsia) 78%, var(--turquesa) 78.2%, var(--turquesa) 100%);
       padding: 10px 16px 14px;
@@ -57,7 +61,7 @@
     .marca-diamante {
       width: 96px;
       height: auto;
-      margin-bottom: -6px; /* Abraza el texto Luz .y. Joyas */
+      margin-bottom: -6px;
       display: block;
       object-fit: contain;
       filter: drop-shadow(0 1px 4px rgba(92, 75, 59, 0.15));
@@ -95,7 +99,7 @@
     .buscador::placeholder { color: var(--gris); }
     .buscador:focus { text-align: left; box-shadow: 0 0 0 2px rgba(255,255,255,0.85); }
 
-    /* BARRA DE CATEGORÍAS SIMPLIFICADA */
+    /* BARRA DE CATEGORÍAS */
     .categorias-bar {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
@@ -213,7 +217,7 @@
     .card:active { transform: scale(0.98); }
     .card.agotada { opacity: 0.6; }
     .foto-box { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E5DACB; overflow: hidden; }
-    .foto-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-box img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
     .badge-tag {
       position: absolute;
       top: 8px;
@@ -310,7 +314,7 @@
     .footer-jb a { color: var(--fucsia); font-weight: 600; text-decoration: none; }
     .estado-datos { text-align: center; font-size: 0.7rem; color: var(--gris); padding: 0 16px 4px; }
 
-    /* BARRA INFERIOR DEL CARRITO EN BEIGE CON TEXTO CAFÉ OSCURO */
+    /* BARRA INFERIOR DEL CARRITO */
     .barra-inferior {
       position: fixed;
       bottom: 0;
@@ -334,22 +338,17 @@
       cursor: pointer;
     }
 
-    /* MODALES EN BEIGE TRANSLÚCIDO (CERO NEGRO) */
+    /* MODALES */
     .modal { display: none; position: fixed; inset: 0; background: rgba(154, 127, 99, 0.55); z-index: 50; padding: 16px; overflow-y: auto; overscroll-behavior: contain; }
     .modal.abierto { display: block; }
     .modal-box { background: var(--blanco); max-width: 440px; margin: 16px auto; border-radius: 16px; overflow: hidden; border-top: 4px solid var(--fucsia); }
     .modal-pad { padding: 18px 20px 20px; }
     .modal-header { text-align: center; border-bottom: 1px dashed var(--borde); padding-bottom: 12px; margin-bottom: 12px; }
     .modal-titulo { font-family: var(--font-titulo); font-size: 1.55rem; color: var(--texto); line-height: 1.15; }
-    .detalle-foto-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E5DACB; touch-action: pan-y; user-select: none; }
-    .detalle-foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .detalle-foto-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E5DACB; user-select: none; }
+    .detalle-foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
     .btn-cerrar-x { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,253,249,0.95); color: var(--texto); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
     .btn-swap-foto { position: absolute; bottom: 10px; right: 10px; background: var(--fucsia); color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-size: 0.76rem; font-weight: 600; cursor: pointer; box-shadow: 0 3px 10px rgba(216,27,126,0.3); }
-
-    /* PUNTITOS INDICADORES PARA DESLIZAR */
-    .foto-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 4px 8px; border-radius: 12px; background: rgba(92, 75, 59, 0.35); }
-    .foto-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.55); transition: transform 0.15s ease, background 0.15s ease; }
-    .foto-dot.activo { background: #FFFFFF; transform: scale(1.25); }
 
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 2px; }
     .chip { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: var(--fondo); border: 1px solid var(--borde); color: var(--texto); }
@@ -407,7 +406,7 @@
         <button type="button" class="cat-btn" id="btn-categorias" aria-expanded="false" aria-haspopup="true">Categorías ▾</button>
         <div class="dropdown-menu" id="dropdown-menu" hidden>
           <div class="drop-titulo">Por material</div>
-          <button type="button" class="drop-item" data-cat="Acero quirúrgico con baño de oro PVD">1. Acero quirúrgico con baño de oro tecnología PVD</button>
+          <button type="button" class="drop-item" data-cat="Acero quirúrgico con baño de oro PVD">1. Acero quirúrgico con baño de oro tecnológico PVD</button>
           <button type="button" class="drop-item" data-cat="Laminado oro">2. Laminado oro</button>
           <button type="button" class="drop-item" data-cat="Acero inoxidable">3. Acero inoxidable normal</button>
           <div class="drop-sep"></div>
@@ -417,7 +416,6 @@
           <button type="button" class="drop-item" data-cat="Anillos">Anillos</button>
           <button type="button" class="drop-item" data-cat="Tobilleras">Tobilleras</button>
           <button type="button" class="drop-item" data-cat="Choker">Choker</button>
-          <button type="button" class="drop-item" data-cat="Aros">Aros</button>
           <button type="button" class="drop-item" data-cat="Esclavas">Esclavas</button>
           <button type="button" class="drop-item" data-cat="Brazaletes">Brazaletes</button>
           <button type="button" class="drop-item" data-cat="Piercing">Piercing</button>
@@ -473,16 +471,12 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- DETALLE DE JOYA (FICHA DE PRODUCTO CON DESLIZAMIENTO) -->
+  <!-- DETALLE DE JOYA (SOLO BOTÓN VER PUESTA / VER SOLA) -->
   <div class="modal" id="modal-detalle" role="dialog" aria-modal="true" aria-labelledby="det-titulo">
     <div class="modal-box">
       <div class="detalle-foto-wrap" id="det-foto-wrap">
         <img id="det-img" alt="" decoding="async">
         <button type="button" class="btn-cerrar-x" id="det-cerrar" aria-label="Cerrar">✕</button>
-        <div class="foto-dots" id="det-dots" hidden>
-          <span class="foto-dot activo" id="dot-1"></span>
-          <span class="foto-dot" id="dot-2"></span>
-        </div>
         <button type="button" class="btn-swap-foto" id="det-swap-btn" hidden>Ver puesta</button>
       </div>
       <div class="modal-pad">
@@ -540,13 +534,13 @@
       logo: "",
       wsp: "56997769119",
       wspConsulta: "¡Hola! Quiero hacer una consulta sobre las joyas de Luz .y. Joyas 😊",
-      instagram: "https://www.instagram.com/luz.y.joyas?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==", // <-- Cambia por su usuario real
+      instagram: "https://www.instagram.com/USUARIO_DE_ELLA/", // <-- Cambia por su usuario real
       urlProductos: "",
       urlAviso: "",
       prefijoTicket: "LJ",
       porPagina: 12,
       carpetaFotos: "img/",
-      extensionesFoto: ["webp", "jpg", "jpeg", "png"],
+      extensionesFoto: ["jpg", "png"], // Solo jpg y png para carga rápida
       avisoDefecto: "Envíos por pagar a todo Chile • Pedido sujeto a confirmación de disponibilidad",
       guiaMedidas: [
         ["Largos de collar (referencia aproximada)", "40 cm al cuello (choker), 45 cm sobre la clavícula, 50 cm con más caída."],
@@ -563,7 +557,6 @@
     const KEY_CARRITO = "luz_joyas_carrito_v4";
     const KEY_CACHE = "luz_joyas_cache_v4";
 
-    // Si en una joya dejas puesta: "" (o mostrar_puesta: "no"), no mostrará el botón ni los puntitos.
     const DEMO = [
       { grupo: "ARO-01", sku: "ARO-01", nombre: "Argollas Doradas Trenzadas", categoria: "Acero quirúrgico con baño de oro PVD", material: "Acero inoxidable baño oro 18k con PVD", medida: "Por confirmar", precio: 8990, stock: 2, nuevo: "si", oferta: "no", foto: "aro-01", puesta: "aro-01-puesta" },
       { grupo: "ARO-02", sku: "ARO-02", nombre: "Aros Colgantes Zigzag Cristales", categoria: "Laminado oro", material: "Baño oro 18k 5 micras", medida: "Por confirmar", precio: 9990, precioAntes: 11990, stock: 1, nuevo: "no", oferta: "si", foto: "aro-02", puesta: "aro-02-puesta" },
@@ -665,18 +658,27 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#E5DACB"/><circle cx="200" cy="215" r="42" fill="none" stroke="#C6AF95" stroke-width="6"/><circle cx="200" cy="166" r="9" fill="#C6AF95"/><text x="200" y="320" font-family="Georgia,serif" font-size="22" fill="#8A7662" text-anchor="middle">${t}</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
-    function candidatosFoto(base, grande) {
+    // Va directo a img/nombre.jpg (o .png), sin buscar webp, jpeg ni thumb/
+    function candidatosFoto(base) {
       base = String(base || "").trim();
       if (!base) return [];
       if (/^https:\/\/[^\s"'<>]+$/i.test(base)) return [base];
       if (!/^[A-Za-z0-9._\-\/]+$/.test(base) || base.includes("..")) return [];
-      const b = base.toLowerCase(), c = CONFIG.carpetaFotos, ex = CONFIG.extensionesFoto;
-      const grandes = ex.map(e => `${c}${b}.${e}`);
-      return grande ? grandes : [`${c}thumb/${b}.${ex[0]}`, ...grandes];
+      const b = base.toLowerCase(), c = CONFIG.carpetaFotos;
+      return CONFIG.extensionesFoto.map(e => `${c}${b}.${e}`);
     }
-    function ponerFoto(img, lista, alt) {
+    // Limpia la imagen anterior antes de cargar la nueva para evitar retrasos visuales
+    function ponerFoto(img, lista, alt, limpiarAntes = false) {
+      if (limpiarAntes) {
+        img.onerror = null;
+        img.removeAttribute("src");
+      }
       let i = 0;
-      img.onerror = () => { i++; if (i < lista.length) img.src = lista[i]; else { img.onerror = null; img.src = placeholder(alt); } };
+      img.onerror = () => {
+        i++;
+        if (i < lista.length) img.src = lista[i];
+        else { img.onerror = null; img.src = placeholder(alt); }
+      };
       if (!lista.length) { img.src = placeholder(alt); return; }
       img.src = lista[0];
     }
@@ -786,7 +788,7 @@
           <span class="precio-wrap">${precioHtml}</span></span></button>`;
       }).join("");
       const grilla = $("grilla"); grilla.innerHTML = html;
-      grilla.querySelectorAll("img[data-f]").forEach(img => ponerFoto(img, candidatosFoto(img.dataset.f, false), img.dataset.n));
+      grilla.querySelectorAll("img[data-f]").forEach(img => ponerFoto(img, candidatosFoto(img.dataset.f), img.dataset.n));
       const vacio = $("vacio");
       if (pagina.length) { vacio.hidden = true; return; }
       vacio.hidden = false;
@@ -808,6 +810,9 @@
       const m = $(id);
       if (!m.classList.contains("abierto")) return;
       m.classList.remove("abierto");
+      if (id === "modal-detalle") {
+        $("det-img").removeAttribute("src");
+      }
       if (!document.querySelector(".modal.abierto")) document.body.style.overflow = "";
       if (!desdeHistorial && history.state && history.state.modal === id) {
         history.back();
@@ -835,23 +840,18 @@
     function alternarFotoDetalle() {
       if (!grupoAbierto || !grupoAbierto.puesta) return;
       viendoPuesta = !viendoPuesta;
-      ponerFoto($("det-img"), candidatosFoto(viendoPuesta ? grupoAbierto.puesta : grupoAbierto.foto, true), grupoAbierto.nombre);
+      ponerFoto($("det-img"), candidatosFoto(viendoPuesta ? grupoAbierto.puesta : grupoAbierto.foto), grupoAbierto.nombre, true);
       $("det-swap-btn").textContent = viendoPuesta ? "Ver sola" : "Ver puesta";
-      $("dot-1").classList.toggle("activo", !viendoPuesta);
-      $("dot-2").classList.toggle("activo", viendoPuesta);
     }
 
     function abrirDetalle(id) {
       const g = grupos.find(x => x.id === id); if (!g) return;
       grupoAbierto = g; viendoPuesta = false;
-      ponerFoto($("det-img"), candidatosFoto(g.foto, true), g.nombre);
+      ponerFoto($("det-img"), candidatosFoto(g.foto), g.nombre, true);
       $("det-img").alt = g.nombre;
       const tienePuesta = Boolean(g.puesta);
       $("det-swap-btn").hidden = !tienePuesta;
       $("det-swap-btn").textContent = "Ver puesta";
-      $("det-dots").hidden = !tienePuesta;
-      $("dot-1").classList.add("activo");
-      $("dot-2").classList.remove("activo");
       $("det-titulo").textContent = g.nombre;
       const disp = g.variantes.filter(v => v.stock > 0);
       const grid = $("det-tallas-grid"); grid.innerHTML = "";
@@ -1011,14 +1011,8 @@
       }
     });
 
-    // Deslizamiento táctil (swipe) en la ficha de producto
-    let touchStartX = 0;
-    const fotoWrap = $("det-foto-wrap");
-    fotoWrap.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    fotoWrap.addEventListener("touchend", e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) alternarFotoDetalle();
-    }, { passive: true });
+    // Bloquea el gesto de pellizcar para hacer zoom en iOS/Android
+    document.addEventListener("gesturestart", e => e.preventDefault());
 
     // Texto de marca
     $("marca-titulo").textContent = CONFIG.marca;
